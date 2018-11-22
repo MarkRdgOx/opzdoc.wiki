@@ -1,0 +1,80 @@
+# App Communication
+
+App is a Unity engine program using standard OS MIDI interface. No data can be obtained from App binary due to FairPlay DRM.
+
+App communicates with OP-Z via SysEx messages with common format:
+
+`F0 00 20 76 01 00 ....... F7`
+
+`F0` is standard sysEx start; `00 20 76` is Teenage Engineering manufacturer code; `01` is presumably device ID. Following `00` is command/message number. `F7` marks end of message; values between `00` and `F7` vary based on message number.
+
+While on "Device" screen, App repeatedly sends SysEx ID request messages. If OP-Z replies, begins to send custom messages requesting updates. ID request/response handshake is not mandatory.
+
+### 00: App's request for status
+`F0 00 20 76 01 00 03 2D 0E 05 F7`
+
+Sent roughly every ~1 second by app. Triggers a status response. SysEx status updates continue to be sent for ~1 second whenever data in that update changes, then stop until request refreshed. Parameters are unknown.
+
+On first `00` send in a session, a number of messages are sent in rapid succession, including current settings for all voices in `0E` messages (see below).
+
+### 01: Universal response
+`F0 00 20 76 01 01 0C 15 55 2D 0E F7`
+
+Sent by OP-Z every time a `00` message is received. Significance currently unknown. Note that bytes 10/11 match bytes 8/9 of `00` message.
+
+### 02: Preset data?
+`F0 00 20 76 01 02 00 0C 00 30 00 00 04 00 01 01 00 00 00 F7`
+
+8th byte appears to relate to plug number.
+
+### 03: Keyboard setting
+ `F0 00 20 76 01 03 00 02 05 F7`
+
+8th byte is selected octave, with octaves 2-7 represented by signed 7-byte values `7D` to `02`.
+9th byte is selected track number.
+
+Sending this message updates appropriate values.
+
+### 04: ?
+`F0 00 20 76 01 04 02 64 7F 05 00 F7`
+
+7th byte: 3rd bit set = microphone mode.
+
+### 06: Button states
+`F0 00 20 76 01 06 06 01 40 1F 1F 00 F7`
+
+8th byte 1st bit (hi) and 9th byte 7th bit (lo) indicate selected encoder mode: `00` = white, `01` = green, `10` = purple/blue, `11` = orange. 8th byte 2nd bit set = mixer button down. 8th byte 3rd bit set = record button held
+
+10th byte:
+5th bit **unset** = track/step button held, bits 1-4 give number of held track/step. 6th bit set = shift button held. 7th bit set = tempo button held
+
+11th byte: 2nd bit set = screen button held. 3rd bit set = sequencer playing
+
+12th byte: 1st bit set = track select held. 2nd bit set = program button held.
+
+Sending these messages can update encoder mode and system modes. Sending messages indicating a button is held can "lock" OPZ into having this button held until another message is sent (pressing and releasing button does not release)
+
+### 0E: Sound preset
+
+`F0 00 20 76 01 0E 20 05 02 00 75 53 61 0D 10 2A 2B 31 39 25 73 00 13 6B 20 1B 68 00 7F`
+
+<table><tr><th>Byte</th><th>Function</th></tr>
+<td>8</td><td>Selected track number</td>
+<td>9</td><td>Engine parameter 1</td>
+<td>10</td><td>Engine parameter 2</td>
+<td>11</td><td>Attack</td>
+<td>12</td><td>Decay</td>
+<td>13</td><td>Sustain</td>
+<td>14</td><td>Release</td>
+<td>15</td><td>FX Send level 1</td>
+<td>16</td><td>FX Send level 2</td>
+<td>18</td><td>Filter</td>
+<td>19</td><td>Resonance</td>
+<td>20</td><td>Pan</td>
+<td>21</td><td>Level</td>
+<td>22</td><td>Portamendo</td>
+<td>24</td><td>LFO Depth / Arp Speed</td>
+<td>25</td><td>LFO Speed / Arp Pattern</td>
+<td>26</td><td>LFO Value / Arp Style</td>
+<td>27</td><td>LFO Shape / Arp Range</td>
+</table>
