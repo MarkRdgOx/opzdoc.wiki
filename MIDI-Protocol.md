@@ -59,22 +59,22 @@ Sending these messages can update encoder mode and system modes. Sending message
 `F0 00 20 76 01 0E 20 05 02 00 75 53 61 0D 10 2A 2B 31 39 25 73 00 13 6B 20 1B 68 00 7F`
 
 <table><tr><th>Byte</th><th>Function</th></tr>
-<td>8</td><td>Selected track number</td>
-<td>9</td><td>Engine parameter 1</td>
-<td>10</td><td>Engine parameter 2</td>
-<td>11</td><td>Attack</td>
-<td>12</td><td>Decay</td>
-<td>13</td><td>Sustain</td>
-<td>14</td><td>Release</td>
-<td>15</td><td>FX Send level 1</td>
-<td>16</td><td>FX Send level 2</td>
-<td>18</td><td>Filter</td>
-<td>19</td><td>Resonance</td>
-<td>20</td><td>Pan</td>
-<td>21</td><td>Level</td>
-<td>22</td><td>Portamendo</td>
-<td>24</td><td>LFO Depth / Arp Speed</td>
-<td>25</td><td>LFO Speed / Arp Pattern</td>
-<td>26</td><td>LFO Value / Arp Style</td>
-<td>27</td><td>LFO Shape / Arp Range</td>
+<tr><td>8</td><td>Selected track number</td></tr>
+<tr><td>9</td><td>Engine parameter 1</td></tr>
+<tr><td>10</td><td>Engine parameter 2</td></tr>
+<tr><td>11</td><td>Attack</td></tr>
+<tr><td>12</td><td>Decay</td></tr>
+<tr><td>13</td><td>Sustain</td></tr>
+<tr><td>14</td><td>Release</td></tr>
+<tr><td>15</td><td>FX Send level 1</td></tr>
+<tr><td>16</td><td>FX Send level 2</td></tr>
+<tr><td>18</td><td>Filter</td></tr>
+<tr><td>19</td><td>Resonance</td></tr>
+<tr><td>20</td><td>Pan</td></tr>
+<tr><td>21</td><td>Level</td></tr>
+<tr><td>22</td><td>Portamendo</td></tr>
+<tr><td>24</td><td>LFO Depth / Arp Speed</td></tr>
+<tr><td>25</td><td>LFO Speed / Arp Pattern</td></tr>
+<tr><td>26</td><td>LFO Value / Arp Style</td></tr>
+<tr><td>27</td><td>LFO Shape / Arp Range</td></tr>
 </table>
