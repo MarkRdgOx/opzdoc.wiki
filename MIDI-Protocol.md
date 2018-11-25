@@ -24,10 +24,11 @@ On first `00` send in a session, a number of messages are sent in rapid successi
 
 Sent by OP-Z every time a `00` message is received. Significance currently unknown. Bytes 10/11 match bytes 8/9 of `00` message, but with 8th bit cleared if it was set.
 
-### 02: Preset data?
+### 02: Track settings?
 `F0 00 20 76 01 02 00 0C 00 30 00 00 04 00 01 01 00 00 00 F7`
 
-8th byte appears to relate to plug number.
+8th byte appears to be a sequence number.
+19th byte appears to be note length setting?
 
 ### 03: Keyboard setting
  `F0 00 20 76 01 03 00 02 05 F7`
