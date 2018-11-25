@@ -1,6 +1,6 @@
 # App Communication
 
-App is a Unity engine program using standard OS MIDI interface. No data can be obtained from App binary due to FairPlay DRM.
+App is a Unity engine program using standard OS MIDI interface. No data can be obtained from App binary due to FairPlay DRM. However, Teenage Engineering's GitHub repo reflects a fork of the library `keijiro/MidiJack` which is likely used by the app. 
 
 App communicates with OP-Z via SysEx messages with common format:
 
@@ -126,3 +126,9 @@ Sent by app when configurator is starting up, at regular intervals.
 `F0 00 20 76 01 52 03 1E 69 00 F7`
 
 Sent by app during configurator operation.
+
+### VideoLab
+`F0 00 20 76 03 xx yy F7`
+
+Documented in videolab MidiJack source code as indicating Videolab messages.
+ 
