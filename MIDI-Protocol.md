@@ -8,7 +8,10 @@ App communicates with OP-Z via SysEx messages with common format:
 
 `F0` is standard sysEx start; `00 20 76` is Teenage Engineering manufacturer code; `01` is presumably device ID. Following `00` is command/message number. `F7` marks end of message; values between `00` and `F7` vary based on message number.
 
-While on "Device" screen, App repeatedly sends SysEx ID request messages. If OP-Z replies, begins to send custom messages requesting updates. ID request/response handshake is not mandatory.
+While on "Device" screen, App repeatedly sends SysEx ID request messages `F0 7E 7F 06 01 F7`. If OP-Z replies, begins to send custom messages requesting updates. ID request/response handshake is not mandatory.
+
+OP-Z's ID reply is extended: `F0 7E 7F 06 02 00 20 76 01 58 33 43 4A 44 31 59 38 31 2E 31 2E 39 28 30 00 00 00 00 00 00 00 05 F7`. Bytes 16-18 are ASCII of "serial number" displayed on app screen. Bytes 19-24 are ASCII of "version number".
+
 
 ### 00: App's request for status
 `F0 00 20 76 01 00 03 2D 0E 05 F7`
@@ -89,9 +92,37 @@ Not sendable. If sent with different settings, OP-Z resends `07` message with cu
 <tr><td>27</td><td>LFO Shape / Arp Range</td></tr>
 </table>
 
+### 0F: Unknown configurator command?
+`F0 00 20 76 01 0F F7`
+
+Sent during configurator process. Provokes a `10` response.
+
+### 10: Unknown configurator response
+`F0 00 20 76 10 02 78 1C 63 64 44 05 0C 55 0C 4C 4C 2C 2C 6C 6C 2A 1C 1C 5C 5C 3C 3C 7C 79 7C 68 5C 01 11 46 1F 27 4E 40 40 00 00 63 0C 02 09 20 F7`
+
+Sent in response to `0F` message.
+
 ### 12: Sound state?
 ``F0 00 20 76 01 12 7F 7F 7F 7F 7F 7F 7F 7F 7F 7F 7F 7F 7F 7F 7F 7F 03 7F 7F 10 20 F7``
+
 Seems to sometimes be send when notes are played, and then to be sent again with 00/00 in the later positions when notes go silent (not necessarily when keys are released). But is not always sent?
 
+### 33: Unknown configurator probe
+`F0 00 20 76 01 33 35 53 21 7F 68 69 0A 4F F7`
 
+Sent repeatedly by OP-Z after `52` command, once a second, six times before giving up. Function unknown.
 
+### 34: Configurator data?
+`F0 00 20 76 01 34 1A 7F 68 69 0A 4F f7`
+
+OP-Z's response to `51` message below. Unknown.
+
+### 51: Configurator startup
+`F0 00 20 76 01 51 03 1E 69 F7`
+
+Sent by app when configurator is starting up, at regular intervals.
+
+### 52: Unknown configurator response
+`F0 00 20 76 01 52 03 1E 69 00 F7`
+
+Sent by app during configurator operation.
