@@ -7,6 +7,8 @@ Hold **Screen** on start-up to mount the update filesystem as a USB drive. .zfw 
 
 Hold **Project** on start-up to disable writing of data to projects for current session. Track light will be red when project is held during session. Note that presets can be still be written/overwritten.
 
+When plugged into USB, rightmost track light glows green to indicate charging. Hold **Screen** to display charge level via track LEDs.
+
 # Track selection
 
 Most parts of the interface are determined by the selected Track. Tracks are listed below in left to right order:
@@ -46,6 +48,8 @@ If any synth group track is selected, piano keys play notes across two octaves F
 While **Track** button is held, lit number keys show available "plugs" (synth engines / sample sets) on selected track. Flashing key shows current selection. Press number keys to select. Plugs are configured using configurator mode in app or content editor, and specified in the hidden file *plugs.json*.
 
 While **Track** button is held, lit component keys show available presets on selected track and plug. Flashing key shows last loaded preset. Press component keys to load preset. Press and hold a component key until track/step lights fill to save current setting to preset.
+
+Press **Track** and **Record** together to randomize settings on current track and plug. Note: this includes LFO, so be wary of silent notes caused by free mode LFO. Record and fourth track light sometimes flash yellow after this, the reason is not clear!
 
 Turn encoder dials to modify voice. The lights below the dials normally show, by colour, which parameter set is currently being altered. To change set, tap shift; dial light color will change and number lights briefly show number of current mode amongst those available for selected plug.
 
@@ -88,6 +92,8 @@ Press Play to start sequencer playback, Stop to stop. Stop again to silence cont
 
 While a drum or synth group track is selected, red track/step lights indicate sequenced notes in current pattern.
 
+Hold **Track** and *briefly* press **Stop** to silence ongoing notes on current track. **DANGER!** **HOLDING** stop until red lights fill will **delete** current pattern (see below!)
+
 ## Recording
 
 Hold **Record** and press piano keys to record step by step. Yellow light indicates position of record cursor. Press track/step buttons while holding record to move cursor. Parameter changes can’t be recorded in step by step recording.
@@ -100,4 +106,15 @@ When not recording, press unlit **track/step** buttons to load last played note 
 
 When not recording, press and hold unlit **track/step buttons** and press piano keys to load notes into that step. Turn dials to load parameter setting into that step. Can load multiple notes up to polyphony limit. Multiple notes do not have to be played at once.
 
+## Editing
+
+Hold **Track** and press + or - to roll all notes on the track right or left by one visible, editable step (not counting rests inserted by the step multiplier). Rolling off the beginning or end of the track wraps around to the other side.
+
+Hold **Track** and press **Stop** until track/step lights fill red to delete all notes on current track.
+
+## Track parameters
+
+Hold **Shift** and **Track** and press a track/step button to set the final step on the track. Lit track/step lights indicate extent of pattern: track will loop after this. Other tracks are not required to loop at the same time. Notes existing in the pattern beyond the set end position are not deleted, but will not play until extent is changed back again.
+
+Hold **Shift** and **Track** and press a number button to set the time multiplier for steps on the track. This effectively inserts rests after each step until the target number of beats is reached. For example, if the multiplier is 2, every step will have 1 rest played afterwards.
 
