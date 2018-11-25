@@ -15,12 +15,14 @@ While on "Device" screen, App repeatedly sends SysEx ID request messages. If OP-
 
 Sent roughly every ~1 second by app. Triggers a status response. SysEx status updates continue to be sent for ~1 second whenever data in that update changes, then stop until request refreshed. Parameters are unknown.
 
+`2D 0E` can be different. Same bytes are sent back in the response `01` message (see below), although they are capped at `7F` (7 bit max?). `03` can also be changed to 00-02. Any change to `05` makes message invalid.
+
 On first `00` send in a session, a number of messages are sent in rapid succession, including current settings for all voices in `0E` messages (see below).
 
 ### 01: Universal response
 `F0 00 20 76 01 01 0C 15 55 2D 0E F7`
 
-Sent by OP-Z every time a `00` message is received. Significance currently unknown. Note that bytes 10/11 match bytes 8/9 of `00` message.
+Sent by OP-Z every time a `00` message is received. Significance currently unknown. Bytes 10/11 match bytes 8/9 of `00` message, but with 8th bit cleared if it was set.
 
 ### 02: Preset data?
 `F0 00 20 76 01 02 00 0C 00 30 00 00 04 00 01 01 00 00 00 F7`
@@ -54,6 +56,12 @@ Sending this message updates appropriate values.
 
 Sending these messages can update encoder mode and system modes. Sending messages indicating a button is held can "lock" OPZ into having this button held until another message is sent (pressing and releasing button does not release)
 
+### 07: Sequencer settings?
+`F0 00 20 76 01 07 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 01 00 00 00 F7`
+
+27th bit is number of selected program.
+Not sendable. If sent with different settings, OP-Z resends `07` message with current settings.
+
 ### 0E: Sound preset
 
 `F0 00 20 76 01 0E 20 05 02 00 75 53 61 0D 10 2A 2B 31 39 25 73 00 13 6B 20 1B 68 00 7F`
@@ -78,3 +86,10 @@ Sending these messages can update encoder mode and system modes. Sending message
 <tr><td>26</td><td>LFO Value / Arp Style</td></tr>
 <tr><td>27</td><td>LFO Shape / Arp Range</td></tr>
 </table>
+
+### 12: Sound state?
+``F0 00 20 76 01 12 7F 7F 7F 7F 7F 7F 7F 7F 7F 7F 7F 7F 7F 7F 7F 7F 03 7F 7F 10 20 F7``
+Seems to sometimes be send when notes are played, and then to be sent again with 00/00 in the later positions when notes go silent (not necessarily when keys are released). But is not always sent?
+
+
+
