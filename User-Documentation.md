@@ -88,11 +88,13 @@ Default effector settings: FX1 - 1: Delay, 2: Rymd, 3: Dist, 4: Crush. FX2 - 1: 
 
 # Sequencing
 
+## Playback
+
 Press Play to start sequencer playback, Stop to stop. Stop again to silence continuing notes.
 
 While a drum or synth group track is selected, red track/step lights indicate sequenced notes in current pattern.
 
-Hold **Track** and *briefly* press **Stop** to silence ongoing notes on current track. **DANGER!** **HOLDING** stop until red lights fill will **delete** current pattern (see below!)
+TE documentation indicates that hold **Track** and *briefly* press **Stop** to silence ongoing notes on current track. But this does not seem to work? **DANGER!** **HOLDING** stop until red lights fill will **delete** current pattern (see below!) 
 
 ## Recording
 
@@ -108,6 +110,20 @@ When not recording, press and hold unlit **track/step buttons** and press piano 
 
 ## Editing
 
+"Recording" methods above can be used to overwrite notes.
+
+Press a lit track/step button to delete all notes on that step. Beware, this cannot be undone!
+
+Hold down a track/step button to view the note(s) on that track/step (careful: releasing too early will delete track/step). If you continue holding or press **Stop** or **Record** while doing so (?), they are copied to memory and considered the "last note played" for the purpose of recording by pressing unlit buttons. If the sequencer is not playing, the note will sound when it is copied to memory. If the sequencer is playing, the encoder lights will briefly flash white when it is copied, unless that note was already in memory in which case nothing will happen.
+
+Hold down a track/step button and turn encoders to set a parameter lock value on that step. When holding a track/step button, a lit encoder light indicates a parameter lock on that parameter on that step (but only for parameters that are part of the current encoder mode). To delete all parameter locks in track, hold **Record** and **Stop** until all track/step lights show white. It appears not to be possible to clear an individual parameter lock.
+
+Hold down a track/step button and press another track/step button to set the length of notes in that step. Length will be shown by blue lights on the step row while the start position button is held. Note that this does not delete notes on steps within that length, which may mean the note does not sound for its full length if the voice is monophonic.
+
+Hold down a track/step button and press +/- to adjust micro timing on the held step. This is indicated by a purple light on the next/previous step; the speed at which it blinks indicates the level of time shifting.
+
+Hold down a track/step button and press the pitch bend pad to adjust velocity of that note. Note will play in quick succession to indicate selected velocity. Note that you must release the step button **before** releasing the pitch bend pad to save the velocity. 
+
 Hold **Track** and press + or - to roll all notes on the track right or left by one visible, editable step (not counting rests inserted by the step multiplier). Rolling off the beginning or end of the track wraps around to the other side.
 
 Hold **Track** and press **Stop** until track/step lights fill red to delete all notes on current track.
@@ -117,4 +133,30 @@ Hold **Track** and press **Stop** until track/step lights fill red to delete all
 Hold **Shift** and **Track** and press a track/step button to set the final step on the track. Lit track/step lights indicate extent of pattern: track will loop after this. Other tracks are not required to loop at the same time. Notes existing in the pattern beyond the set end position are not deleted, but will not play until extent is changed back again.
 
 Hold **Shift** and **Track** and press a number button to set the time multiplier for steps on the track. This effectively inserts rests after each step until the target number of beats is reached. For example, if the multiplier is 2, every step will have 1 rest played afterwards.
+
+## Punch In Effects
+
+While sequencer is playing, hold shift and press piano keys to trigger punch in effects. (Some, but not all, may work while sequencer is not playing.) Lower octave piano keys affect current track only; higher octave piano keys affect all tracks in current group (drum or synth).
+
+Some punch in effects temporarily affect parameter dials; if the appropriate encoder mode is selected, the lights on the encoders will change to represent the changed parameters. 
+
+<table>
+<tr><th>Key</th><th>Effect</th></tr>
+<tr><td>F</td><td>"Duck" - mutes track(s)</td></tr>
+<tr><td>F#</td><td>"Filter Sweep" - filter varies value with step number. Effect loops with track</td></tr>
+<tr><td>G</td><td>"Loop 1" - plays last played note on keys (not in sequence!) every step</td></tr>
+<tr><td>G#</td><td>"Stereo" ?</td></tr>
+<tr><td>A</td><td>"Loop 2" - plays last played note on keys (not in sequence!) twice every step</td></tr>
+<tr><td>Bb</td><td>"Pitch" - drops pitch of every note to lowest</td></tr>
+<tr><td>B</td><td>"Follow / Echo" - changes wave type??</td></tr>
+<tr><td>C</td><td>"Ramp Up / Fill 1" - alters drum shapes /  varies pitch of notes at random (in scale)</td></tr>
+<tr><td>C#</td><td>"Short" - makes all notes staccato</td></tr>
+<tr><td>D</td><td>"Ramp Down / Fill 2" - alters drum shapes / varies pitch of notes at random (in scale)</td></tr>
+<tr><td>D#</td><td>"Long" - sets attack/release to long values to make notes sound for longer</td></tr>
+<tr><td>E</td><td>"Random" - varies pitch of notes / drum samples at random</td></tr>
+</table>
+
+
+
+
 
