@@ -5,6 +5,8 @@ Hold **Track** on start-up to mount the content filesystem as a USB drive. Syste
 
 Hold **Screen** on start-up to mount the update filesystem as a USB drive. .zfw files (provided by TE) dropped in the root directory will be flashed to firmware when the disk is ejected. 
 
+To check the current firmware version without the app or a computer, hold **screen** on start-up to start in update mode, then press and hold **track** and the number keys will spell out the installed firmware version.
+
 Hold **Project** on start-up to disable writing of data to projects for current session. Track light will be red when project is held during session. Note that presets can be still be written/overwritten.
 
 When plugged into USB, rightmost track light glows green to indicate charging. Hold **Screen** to display charge level via track LEDs.
