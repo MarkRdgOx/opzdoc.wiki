@@ -3,11 +3,19 @@
 
 Hold **Track** on start-up to mount the content filesystem as a USB drive. System lights turn green. If lights turn blue, disconnection was detected and OP-Z will boot to playable mode.
 
-Hold **Screen** on start-up to mount the update filesystem as a USB drive. .zfw files (provided by TE) dropped in the root directory will be flashed to firmware when the disk is ejected. In this mode, hold **Track** to cause number lights to flash out current firmware version. A virtual COM port is also presented to which upgrade log data is dumped as upgrade runs. Pressing the **Play** button on the OP-Z will force the OP-Z to check for an upgrade file and if found dismount the drive and run the upgrade as if the drive had been disconnected (beware this is probably a **bad** idea as it may not guarantee that data is not cached in the USB buffer)
+Hold **Screen** on start-up to mount the update filesystem as a USB drive. .zfw files (provided by TE) dropped in the root directory will be flashed to firmware when the disk is ejected. 
 
 Hold **Project** on start-up to disable writing of data to projects for current session. Track light will be red when project is held during session. Note that presets can be still be written/overwritten.
 
 When plugged into USB, rightmost track light glows green to indicate charging. Hold **Screen** to display charge level via track LEDs.
+
+## Reflash notes
+
+When started up in update mode, pressing **Play** will force the OP-Z to check for an update .zfw file immediately without ejecting the update USB disk. This is probably a **bad** idea because of the possibility of part of the update file still being cached. 
+
+Update mode also creates a virtual COM port to which upgrade log data is dumped as upgrade runs. 
+
+*.zfw* files are encrypted ZIP files. Data about the encryption is unknown but it is likely a strong symmetric system with the key schedule held within the OP-Z hardware. Decrypting the file will therefore likely not be possible.
 
 # Track selection
 
