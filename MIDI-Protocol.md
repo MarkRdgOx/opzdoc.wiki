@@ -16,7 +16,9 @@ OP-Z's ID reply is extended: `F0 7E 7F 06 02 00 20 76 01 58 33 43 4A 44 31 59 38
 ### 00: App's request for status
 `F0 00 20 76 01 00 03 2D 0E 05 F7`
 
-Sent roughly every ~1 second by app. Triggers a status response. SysEx status updates continue to be sent for ~1 second whenever data in that update changes, then stop until request refreshed. Parameters are unknown.
+**This message must be sent regularly for any of the other SysEx messages to appear.**
+
+Sent roughly every ~1 second by app. Triggers a status response. SysEx status updates continue to be sent for ~1 second whenever data in that update changes, then stop until request refreshed. Parameters are unknown. 
 
 `2D 0E` can be different. Same bytes are sent back in the response `01` message (see below), although they are capped at `7F` (7 bit max?). `03` can also be changed to 00-02. Any change to `05` makes message invalid.
 
@@ -67,6 +69,26 @@ Sending these messages can update encoder mode and system modes. Sending message
 27th bit is number of selected program.
 Not sendable. If sent with different settings, OP-Z resends `07` message with current settings.
 
+### 08: Unknown Query
+Never seems to be sent. Sending `F0 00 20 76 01 08 F7` provokes an `09` response and also seems to retrigger held notes.
+
+### 09: Unknown massive message
+`F0 00 20 76 01 09 00 0A 00 36 00 00 00 78 57 1C 6D 5D 6D 0C 54 57 6E 7D 47 71 7F 3E 41 30 1E 04 42 2E 40 29 61 31 40 6B 58 2F 06 1C 0C 54 59 6B 05 32 5D 5D 09 46 1E 36 06 60 5A 48 4E 62 4A 3B 72 26 45 31 2F 12 79 62 35 09 42 6A 16 3B 12 60 5C 64 5D 12 0A 6C 05 2B 45 16 25 02 4A 79 1E 53 29 35 09 04 10 2F 3F 4C 0B 36 72 0B 64 4D 1C 55 59 15 7C 22 72 54 75 54 46 15 25 10 52 0A 3D 26 35 27 77 5C 27 39 73 73 30 3B 77 1E 76 1E 37 3B 73 3D 12 7A 1D 3D 5D 77 7E 66 1E 39 67 6F 2B 5C 19 1D 5D 3F 27 45 38 64 59 57 1B 48 3D 59 75 79 49 58 1E 7B 0A 1C 53 0A 5A 59 79 43 68 2F 1A 74 5B 5F 68 6A 5C 2B 3B 5F 58 20 5F 09 7A 73 76 5E 3F 5B 56 5A 2E 09 03 7A 07 F7`
+
+Heaven knows. Sending an `09` message does not appear to edit the settings, but does provoke `0B` and `0C` messages.
+
+### 0B: Unknown message
+`F0 00 20 76 01 0B 00 09 00 00 00 36 00 00 00 00 F7`
+
+Sent in response to an `09` message sent by the app.
+
+### 0C: Unknown message
+`F0 00 20 76 01 0C 02 78 1C 63 61 60 60 64 00 64 62 62 06 02 16 20 24 60 65 7D 3F 0A 06 13 31 60 22 20 3F 71 54 6F 21 3F 74 06 28 58 40 40 10 18 34 30 3B 7D 07 52 1E 00 05 7A 71 4B F7`
+
+Sent in response to an `09` message sent by the app.
+
+
+
 ### 0E: Sound preset
 
 `F0 00 20 76 01 0E 20 05 02 00 75 53 61 0D 10 2A 2B 31 39 25 73 00 13 6B 20 1B 68 00 7F`
@@ -102,10 +124,17 @@ Sent during configurator process. Provokes a `10` response.
 
 Sent in response to `0F` message.
 
+### 11: ?
+`F0 00 20 76 01 11 00 58 33 43 4A 44 31 59 00 38 00 31 2E 31 2E 31 00 37 2B 00 00 00 00 00 00 00 00 F7`
+
+Appears to contain ASCII serial number and firmware version number.
+
 ### 12: Sound state?
 ``F0 00 20 76 01 12 7F 7F 7F 7F 7F 7F 7F 7F 7F 7F 7F 7F 7F 7F 7F 7F 03 7F 7F 10 20 F7``
 
 Seems to sometimes be send when notes are played, and then to be sent again with 00/00 in the later positions when notes go silent (not necessarily when keys are released). But is not always sent?
+
+
 
 ### 33: Unknown configurator probe
 `F0 00 20 76 01 33 35 53 21 7F 68 69 0A 4F F7`
