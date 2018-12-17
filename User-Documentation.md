@@ -45,6 +45,14 @@ Most parts of the interface are determined by the selected Track. Tracks are lis
 
 To change track, hold **Track** and press Track/Step keys. White LED shows currently selected track. If sequencer is playing, LEDs pulse green with sequencer events on track. Green pulses on Master and Module tracks mirror all events; green pulses on FX tracks mirror pulses on tracks with non-zero sends to that effect.
 
+## Hardware Differences
+
+Older and newer versions of the OP-Z may have different icons on some track and control buttons.
+
+* Older versions have 2 bars on the Mixer button, newer versions have 4.
+* Older versions have 2 bars on the Master track button (same as the Mixer button), newer versions have an M.
+* Older versions have a figure facing to the side holding a baton on the Performance track, newer versions have them standing with arms open.
+
 # Playing
 
 If any drum group track is selected, piano keys play different drum samples.
