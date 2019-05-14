@@ -13,7 +13,7 @@ While on "Device" screen, App repeatedly sends SysEx ID request messages `F0 7E 
 OP-Z's ID reply is extended: `F0 7E 7F 06 02 00 20 76 01 58 33 43 4A 44 31 59 38 31 2E 31 2E 39 28 30 00 00 00 00 00 00 00 05 F7`. Bytes 16-18 are ASCII of "serial number" displayed on app screen. Bytes 19-24 are ASCII of "version number".
 
 
-### 00: App's request for status
+### 00: Master Heartbeat
 `F0 00 20 76 01 00 03 2D 0E 05 F7`
 
 **This message must be sent regularly for any of the other SysEx messages to appear.**
@@ -72,20 +72,23 @@ Not sendable. If sent with different settings, OP-Z resends `07` message with cu
 ### 08: Unknown Query
 Never seems to be sent. Sending `F0 00 20 76 01 08 F7` provokes an `09` response and also seems to retrigger held notes.
 
-### 09: Unknown massive message
+### 09: Pattern
 `F0 00 20 76 01 09 00 0A 00 36 00 00 00 78 57 1C 6D 5D 6D 0C 54 57 6E 7D 47 71 7F 3E 41 30 1E 04 42 2E 40 29 61 31 40 6B 58 2F 06 1C 0C 54 59 6B 05 32 5D 5D 09 46 1E 36 06 60 5A 48 4E 62 4A 3B 72 26 45 31 2F 12 79 62 35 09 42 6A 16 3B 12 60 5C 64 5D 12 0A 6C 05 2B 45 16 25 02 4A 79 1E 53 29 35 09 04 10 2F 3F 4C 0B 36 72 0B 64 4D 1C 55 59 15 7C 22 72 54 75 54 46 15 25 10 52 0A 3D 26 35 27 77 5C 27 39 73 73 30 3B 77 1E 76 1E 37 3B 73 3D 12 7A 1D 3D 5D 77 7E 66 1E 39 67 6F 2B 5C 19 1D 5D 3F 27 45 38 64 59 57 1B 48 3D 59 75 79 49 58 1E 7B 0A 1C 53 0A 5A 59 79 43 68 2F 1A 74 5B 5F 68 6A 5C 2B 3B 5F 58 20 5F 09 7A 73 76 5E 3F 5B 56 5A 2E 09 03 7A 07 F7`
 
-Heaven knows. Sending an `09` message does not appear to edit the settings, but does provoke `0B` and `0C` messages.
+Code indicates that this may be the data for a full pattern, compressed using zlib and sent in packets.
+
+### 10: Zlib compressed Midi Config
+
 
 ### 0B: Unknown message
 `F0 00 20 76 01 0B 00 09 00 00 00 36 00 00 00 00 F7`
 
 Sent in response to an `09` message sent by the app.
 
-### 0C: Unknown message
+### 0C: Global Data
 `F0 00 20 76 01 0C 02 78 1C 63 61 60 60 64 00 64 62 62 06 02 16 20 24 60 65 7D 3F 0A 06 13 31 60 22 20 3F 71 54 6F 21 3F 74 06 28 58 40 40 10 18 34 30 3B 7D 07 52 1E 00 05 7A 71 4B F7`
 
-Sent in response to an `09` message sent by the app.
+Sent in response to an `09` message sent by the app. Code indicates this may be global data compressed using zlib.
 
 
 
