@@ -17,7 +17,7 @@ When started up in update mode, pressing **Play** will force the OP-Z to check f
 
 Update mode also creates a virtual COM port to which upgrade log data is dumped as upgrade runs. To see the output data you must use the "press play" trick above, as if you disconnect the OP-Z to start the update then the virtual COM port is disconnected too. 
 
-*.zfw* files are encrypted ZIP files. There is further analysis of the files [https://github.com/billymeter/rez/wiki/Firmware] here. The file appears to be encrypted using AES in CBC mode with an unknown key size, the key presumably stored within the hardware. It is possible to upload unencrypted firmware, but it most likely will not be possible to decrypt the file. 
+*.zfw* files are encrypted ZIP files. There is further analysis of the files [here](https://github.com/billymeter/rez/wiki/Firmware). The file appears to be encrypted using AES in CBC mode with an unknown key size, the key presumably stored within the hardware. It is possible to upload unencrypted firmware, but it most likely will not be possible to decrypt the file. 
 
 # Track selection
 
@@ -96,7 +96,7 @@ Select **FX1** or **FX2** track to configure send effects. Piano keys do nothing
 
 Press and hold **Shift** to view FX send level of each other track to this effect, indicated by brightness of orange/yellow track/step lights. While holding shift, press track/step button to set FX send level of that track to 100 (if it is now 0) or 0 (if it is anything else). To set send level to any interim value, select the track and adjust the send level in the yellow/orange parameter mode as above.
 
-While **Track** is held, lit number keys show available effectors for selected track. Selected effector is flashing. Press number keys to select effector. Effectors are configured using app or content mode, stored as **.engine** files.
+While **Track** is held, lit number keys show available effectors for selected track. Selected effector is flashing. Press number keys to select effector. Effectors are configured using app or content mode, stored as **.engine** files. 
 
 While **Track** is held, lit component keys show available presets for selected track and effector. Last selected preset is flashing. Press component keys to select preset. Press and hold component key to save current settings to preset (step/track lights will fill from left to right; releasing before line is full will abort save)
 
