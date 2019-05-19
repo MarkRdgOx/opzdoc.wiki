@@ -10,7 +10,7 @@ App communicates with OP-Z via SysEx messages with common format:
 
 `F0` is standard sysEx start; `00 20 76` is Teenage Engineering manufacturer code; `01` is presumably device ID. Following `00` is command/message number. `F7` marks end of message; values between `00` and `F7` vary based on message number.
 
-While on "Device" screen, App repeatedly sends SysEx ID request messages `F0 7E 7F 06 01 F7`. If OP-Z replies, begins to send custom messages requesting updates. ID request/response handshake is not mandatory.
+While on "Device" screen, App repeatedly sends SysEx ID request messages `F0 7E 7F 06 01 F7`. If OP-Z replies, begins to send custom messages requesting updates. ID request/response handshake is not mandatory. 
 
 OP-Z's ID reply is extended: `F0 7E 7F 06 02 00 20 76 01 58 33 43 4A 44 31 59 38 31 2E 31 2E 39 28 30 00 00 00 00 00 00 00 05 F7`. Bytes 16-18 are ASCII of "serial number" displayed on app screen. Bytes 19-24 are ASCII of "version number".
 
