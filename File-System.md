@@ -31,7 +31,7 @@ When the OP-Z is turned on with the *Track* button down, it presents a restricte
 
 `config/` contains the `dmx.json`, `general.json` and `midi.json` files as on the USB visible system, but not `userPresets.dat`.
 
-`engines/` contains the actual `.engine` files that are linked elsewhere. These appear to be libraries containing compiled Blackfin machine code. 
+`engines/` contains the actual `.engine` files that are linked elsewhere. These appear to be libraries containing compiled Blackfin machine code. It is not known if these are signed or protected, but `.engine` files uploaded via the USB file system are ignored and automatically deleted, even if they match existing valid engine files.
 
 `projects/` contains the 10 project files as on the USB visible system.
 
