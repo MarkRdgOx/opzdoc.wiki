@@ -1,6 +1,8 @@
 # App Communication
 
-App is a Unity engine program using standard OS MIDI interface. No data can be obtained from App binary due to FairPlay DRM. However, Teenage Engineering's GitHub repo reflects a fork of the library `keijiro/MidiJack` which is likely used by the app. 
+App is a Unity engine program using standard OS MIDI interface. No data can be obtained from iOS App binary due to FairPlay DRM. However, Teenage Engineering's GitHub repo reflects a fork of the library `keijiro/MidiJack` which is likely used by the app. 
+
+The Mac app binary's decompiled C# code does not contain MIDI communication, but the inner file `libSnakeLib.dylib` can be decompiled with a disassembler, or C or Objective-C decompiler.
 
 App communicates with OP-Z via SysEx messages with common format:
 
@@ -12,6 +14,32 @@ While on "Device" screen, App repeatedly sends SysEx ID request messages `F0 7E 
 
 OP-Z's ID reply is extended: `F0 7E 7F 06 02 00 20 76 01 58 33 43 4A 44 31 59 38 31 2E 31 2E 39 28 30 00 00 00 00 00 00 00 05 F7`. Bytes 16-18 are ASCII of "serial number" displayed on app screen. Bytes 19-24 are ASCII of "version number".
 
+## 7-bit encoding
+
+The OP-Z appears to be a 7 bit system internally. When messages requiring all 8 bits are sent, they are packed into chunks of 8 bytes or less. The first byte of each chunk holds the 8th bits of the following 7 bytes, with the LSB of the first byte being the MSB of the first data byte, the 2nd bit being the MSB of the second data byte, and so on. If there are less than 8 bytes to encode, the chunk may be shorter than 8 bytes but the first byte will still contain the MSBs of all following bytes in the same format.
+
+The following Python code will undo the 7-bit packing:
+~~~~
+def decode7bit(barray):
+    chunks = [barray[x:x+8] for x in range(0, len(barray), 8)]
+    out = bytearray()
+    for chunk in chunks:
+        extraBits = chunk[0]
+        mask = 1
+        for chunkIndex in range(1,len(chunk)):
+            value = chunk[chunkIndex]
+            if ((extraBits & mask) > 0):
+                value += 128
+            out.append(value)
+            mask = mask << 1
+    return out
+~~~~
+    
+## ZLib compression
+
+Certain messages sent by the OP-Z are compressed using zlib. These can be identified by the Zlib signature `78 9c` at the beginning. However because of the 7-bit encoding above, the OP-Z transforms this to `78 1c` with an appropriate MSB bit in the chunk. 
+
+## State Sync Messages
 
 ### 00: Master Heartbeat
 `F0 00 20 76 01 00 03 2D 0E 05 F7`
@@ -125,7 +153,7 @@ Sent during configurator process. Provokes a `10` response.
 ### 10: Unknown configurator response
 `F0 00 20 76 10 02 78 1C 63 64 44 05 0C 55 0C 4C 4C 2C 2C 6C 6C 2A 1C 1C 5C 5C 3C 3C 7C 79 7C 68 5C 01 11 46 1F 27 4E 40 40 00 00 63 0C 02 09 20 F7`
 
-Sent in response to `0F` message.
+Sent in response to `0F` message. This appears to be a zlib compressed and 7-bit packed message. Decoded, the message sent here is `01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f 10 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f 10 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f 10 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f 10 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f 10 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f 10 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f 10 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f 10 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f 10 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f 10 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f 10 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f 10 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f 10 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f 10 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f 10 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f 10 97 00 00 00`. The repeating 16 sequences likely correspond to 16 tracks but the value of the sequential numbers is not clear.
 
 ### 11: ?
 `F0 00 20 76 01 11 00 58 33 43 4A 44 31 59 00 38 00 31 2E 31 2E 31 00 37 2B 00 00 00 00 00 00 00 00 F7`
