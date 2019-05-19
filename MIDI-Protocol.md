@@ -2,7 +2,7 @@
 
 App is a Unity engine program using standard OS MIDI interface. No data can be obtained from iOS App binary due to FairPlay DRM. However, Teenage Engineering's GitHub repo reflects a fork of the library `keijiro/MidiJack` which is likely used by the app. 
 
-The Mac app binary's decompiled C# code does not contain MIDI communication, but the inner file `libSnakeLib.dylib` can be decompiled with a disassembler, or C or Objective-C decompiler.
+The Mac app binary's decompiled C# code does not contain MIDI communication, but the inner file `libSnakeLib.dylib` can be decompiled with a disassembler, or C or Objective-C decompiler. (Big thanks to @Lrk for finding this.)
 
 App communicates with OP-Z via SysEx messages with common format:
 
