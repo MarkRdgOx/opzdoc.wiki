@@ -183,10 +183,12 @@ OP-Z's response to `51` message below. Unknown.
 ### $35: File request 
 `F0 00 20 76 01 35 03 1E 69 00 00 00 00 00 00 00 F7`
 
-Seems to request a file to be sent in $53 packets. The three bytes after the `35` seem to indicate the file. 
+Seems to request a file to be sent in $53 packets. The bytes after the `35` seem to indicate the file. File is only sent if a file client heartbeat has also recently been sent. `03 1E 69` may need to match bytes in the heartbeat. The large number seems to indicate the file to send.
 
-`03 1E 69 00` sends `slotConfiguration.json`
-`03 1E 69 01` sends `plugs.json`
+* `00 00 00 00 00 00 00` sends `slotConfiguration.json`
+* `01 00 00 00 00 00 00` sends `plugs.json`
+* `02 00 00 00 00 00 00` sends nothing
+* `03 00 00 00 00 00 00` sends the same file as the `$0c` standard message.
 
 
 ### $51: Configurator startup
@@ -194,10 +196,8 @@ Seems to request a file to be sent in $53 packets. The three bytes after the `35
 
 Sent by app when configurator is starting up, at regular intervals.
 
-### $52: Unknown configurator response
+### $52: File client heartbeat
 `F0 00 20 76 01 52 03 1E 69 00 F7`
-
-
 Sent by app during configurator operation.
 
 ### $53: File data
