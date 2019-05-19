@@ -180,6 +180,15 @@ Sent repeatedly by OP-Z after `52` command, once a second, six times before givi
 
 OP-Z's response to `51` message below. Unknown.
 
+### $35: File request 
+`F0 00 20 76 01 35 03 1E 69 00 00 00 00 00 00 00 F7`
+
+Seems to request a file to be sent in $53 packets. The three bytes after the `35` seem to indicate the file. 
+
+`03 1E 69 00` sends `slotConfiguration.json`
+`03 1E 69 01` sends `plugs.json`
+
+
 ### $51: Configurator startup
 `F0 00 20 76 01 51 03 1E 69 F7`
 
@@ -188,7 +197,18 @@ Sent by app when configurator is starting up, at regular intervals.
 ### $52: Unknown configurator response
 `F0 00 20 76 01 52 03 1E 69 00 F7`
 
+
 Sent by app during configurator operation.
+
+### $53: File data
+`F0 00 20 76 01 53 ....`
+
+Sends a packet of data. Everything after `53` and before the final `F7` is file data in 7-bit encoded format. Once 7-bit decoding is applied, this will contain a 9 byte header, followed by zlib compressed file data. The 9 byte header is:
+
+`af 70 01 00 00 00 23 00 00`
+The seventh byte is the sequence number of the packet.
+The nineth byte is 01 if this is the last packet of the file.
+
 
 ## Special messages 2 ($60-$62)
 
