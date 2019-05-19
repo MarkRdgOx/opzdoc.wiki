@@ -3,7 +3,7 @@
 
 Hold **Track** on start-up to mount the content filesystem as a USB drive. System lights turn green. If lights turn blue, disconnection was detected and OP-Z will boot to playable mode.
 
-Hold **Screen** on start-up to mount the update filesystem as a USB drive. .zfw files (provided by TE) dropped in the root directory will be flashed to firmware when the disk is ejected. 
+Hold **Screen** on start-up to mount the update filesystem as a USB drive. .zfw files (provided by TE) dropped in the root directory will be flashed to firmware when the disk is ejected. The OP-Z does not require that the firmware version is later than the installed version, so the OP-Z can be both upgraded and downgraded this way.
 
 To check the current firmware version without the app or a computer, hold **screen** on start-up to start in update mode, then press and hold **track** and the number keys will spell out the installed firmware version.
 
@@ -13,11 +13,11 @@ When plugged into USB, rightmost track light glows green to indicate charging. H
 
 ## Reflash notes
 
-When started up in update mode, pressing **Play** will force the OP-Z to check for an update .zfw file immediately without ejecting the update USB disk. This is probably a **bad** idea because of the possibility of part of the update file still being cached. 
+When started up in update mode, pressing **Play** will force the OP-Z to check for an update .zfw file immediately and apply it without ejecting the update USB disk. This is probably a **bad** idea because of the possibility of part of the update file still being cached. 
 
-Update mode also creates a virtual COM port to which upgrade log data is dumped as upgrade runs. 
+Update mode also creates a virtual COM port to which upgrade log data is dumped as upgrade runs. To see the output data you must use the "press play" trick above, as if you disconnect the OP-Z to start the update then the virtual COM port is disconnected too. 
 
-*.zfw* files are encrypted ZIP files. Data about the encryption is unknown but it is likely a strong symmetric system with the key schedule held within the OP-Z hardware. Decrypting the file will therefore likely not be possible.
+*.zfw* files are encrypted ZIP files. There is further analysis of the files [https://github.com/billymeter/rez/wiki/Firmware] here. The file appears to be encrypted using AES in CBC mode with an unknown key size, the key presumably stored within the hardware. It is possible to upload unencrypted firmware, but it most likely will not be possible to decrypt the file. 
 
 # Track selection
 
