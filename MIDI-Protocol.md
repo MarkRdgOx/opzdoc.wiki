@@ -183,13 +183,14 @@ OP-Z's response to `51` message below. Unknown.
 ### $35: File request 
 `F0 00 20 76 01 35 03 1E 69 00 00 00 00 00 00 00 F7`
 
-Seems to request a file to be sent in $53 packets. The bytes after the `35` seem to indicate the file. File is only sent if a file client heartbeat has also recently been sent. `03 1E 69` may need to match bytes in the heartbeat. The large number seems to indicate the file to send.
+Seems to request a file to be sent in $53 packets. The bytes after the `35` seem to indicate the file. File is only sent if a file client heartbeat has also recently been sent, and the heartbeat must be maintained during file transfer or file sending will stop. `03 1E 69` may need to match bytes in the heartbeat. The large number seems to indicate the file to send.
 
 * `00 00 00 00 00 00 00` sends `settings/slotConfiguration.json`
 * `01 00 00 00 00 00 00` sends `settings/plugs.json`
 * `02 00 00 00 00 00 00` sends nothing, but code suggests it looks for a file called `syncjob.json`.
-* `03 00 00 00 00 00 00` sends the same file as the `$0c` standard message.
+* `03 00 00 00 00 00 00` sends `project01.opz` and similar up to $0c.
 
+It is not clear if any other files can be sent by including different codes here. An invalid code will give no response.
 
 ### $51: Configurator startup
 `F0 00 20 76 01 51 03 1E 69 F7`
@@ -206,7 +207,7 @@ Sent by app during configurator operation.
 Sends a packet of data. Everything after `53` and before the final `F7` is file data in 7-bit encoded format. Once 7-bit decoding is applied, this will contain a 9 byte header, followed by zlib compressed file data. The 9 byte header is:
 
 `af 70 01 00 00 00 23 00 00`
-The seventh byte is the sequence number of the packet.
+The seventh and eighth bytes are the sequence number of the packet (little endian).
 The nineth byte is 01 if this is the last packet of the file.
 
 
