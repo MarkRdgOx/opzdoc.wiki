@@ -185,9 +185,9 @@ OP-Z's response to `51` message below. Unknown.
 
 Seems to request a file to be sent in $53 packets. The bytes after the `35` seem to indicate the file. File is only sent if a file client heartbeat has also recently been sent. `03 1E 69` may need to match bytes in the heartbeat. The large number seems to indicate the file to send.
 
-* `00 00 00 00 00 00 00` sends `slotConfiguration.json`
-* `01 00 00 00 00 00 00` sends `plugs.json`
-* `02 00 00 00 00 00 00` sends nothing
+* `00 00 00 00 00 00 00` sends `settings/slotConfiguration.json`
+* `01 00 00 00 00 00 00` sends `settings/plugs.json`
+* `02 00 00 00 00 00 00` sends nothing, but code suggests it looks for a file called `syncjob.json`.
 * `03 00 00 00 00 00 00` sends the same file as the `$0c` standard message.
 
 
