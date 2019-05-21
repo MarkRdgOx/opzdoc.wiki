@@ -1,0 +1,106 @@
+
+
+| Context | Button | Effect |
+| ------- | ------ | ------ |
+| Project | Power on | Disable autosave this session |
+| Track | Power on | Mount content drive |
+| Screen | Power on | Mount update volume |
+|  |  |  |
+| [Update mode] | Screen + Stop | Factory reset |
+| [Update mode] | Track | Signal current version |
+| [Update mode] | Play | Force update start |
+|  |  |  |
+| | Shift (tap) | Toggle parameter page |
+| Project | Shift (tap) | Copy active pattern |
+| Project | Shift (tap twice) | Copy active pattern settings |
+| Project | Shift (tap thrice) | Copy active track |
+| Mixer | Shift | Mute audio only |
+| Tempo | Shift	| Lock / unlock tempo |
+| [FX Track] | Shift | Play previously selected note track |
+| | | |
+| [Microphone Mode] | Project | Increase Volume |
+| [Microphone Mode] | Mixer | Decrease Volume |
+| [Microphone Mode] | Tempo | Toggle FX bus |
+| [Microphone Mode] | Screen | Push to enable |
+| | | |
+| | Screen | Show battery charge |
+| | | |
+| Project | Track | Disable autosave |
+| | | |
+| | Encoders | Change parameter |
+| [Step held] | Encoders | Add parameter lock to sequence |
+| Shift | Encoders | Change parameter temporarily |
+| Record | Encoders | Record parameter live |
+| Tempo | Encoders | Adjust tempo/swing/metronome style/metronome volume |
+| Screen | Encoders | Navigate app pages |
+| | | |
+| | Track buttons | Place / clear sequencer trigger |
+| | Track buttons (hold) | Copy / preview sequencer step |
+| [Step Held] | Track buttons | Set step duration |
+| Track | Track buttons | Select track / link tracks |
+| Track + Shift | Track buttons | Set track end |
+| Mixer | Track buttons | Mute / unmute track |
+| [Note Track] Shift | Track buttons | Select steps for components |
+| [Master Track] Shift | Track Buttons | Select transposed tracks |
+| Project | Track buttons | Select pattern |
+| | | |				
+| | Play | Start or restart playback, release record lock |
+| Record | Play | Arm / lock recording |
+| Project | Play | Create pattern chain |
+| | | |
+| | Stop | Stop playback / silence notes, release record lock |
+| [Step Held] | Stop | Clear step parameter locks |
+| Track | Stop (tap) | Fade / Silence track |
+| Track | Stop (hold meter) | Clear track |
+| Shift | Stop (hold meter) | Clear step components |
+| Project | Stop (hold meter) | Clear pattern |
+| Project + Shift | Stop (hold meter) | Clear project |
+| Record | Stop | Clear all parameter locks on track |
+| | | |
+| [Note track] | Black notes | Play notes / samples |
+| [Tape track] | Black notes | Set loop length |
+| [Master track] | Black notes | Transpose pattern |
+| [Lights track] | Black notes | Select light pattern |
+| [Step held] |	Black notes | Update sequencer note |
+| Shift | Black notes | Punch in effect |
+| Shift [Step selected for components] | Black notes | Set step component parameter |
+| Shift	[Module Track] | Black notes | Toggle midi settings |
+| Record | Black notes | Record played note (live / step) |
+| Record + Shift | Black notes | Record punch-in effect to performance track |
+| Track | Black notes | Select plug / effect |
+| Track + Shift | Black notes | Set step length |
+| Mixer | Black notes | Set mute group |
+| Tempo	| Black notes | Type BPM value |
+| Project | Black notes (tap) | Select project |
+| Project | Black notes (hold) | Save / copy project |
+| Screen | Black notes | Photomatic remote shutter |
+| | | |
+| [Any note track] | White notes | Play notes / samples |
+| [Tape track] | White notes | Choose tape start point |
+| [Master track] | White notes | Transpose pattern |
+| [Lights track] | White notes | Trigger lighting effects |
+| [Step held] | White notes | Update sequencer notes |
+| Shift | White notes | Punch in effect / select step component |
+| Record | White notes | Record played note (live / step) |
+| Record + Shift | White notes | Record punch-in effect to performance track |
+| Track | White notes (tap) | Select plug preset |
+| Track | White notes (hold) | Save plug preset |
+| Tempo | White notes | Set tap tempo |
+| Project | White notes | Save pattern chain |
+| Screen | White notes | Photomatic remote shutter |
+| | | |
+| Track | Record | Randomize preset |
+| Project | Record | Save bounce |
+| | | |
+| [Any note track] | + / - | Select octave |
+| [Master track] | + / - | Select transpose octave |
+| [Lights track] | + / - | Toggle preview / step view |
+| [Step held] | + / - | Micro time shift |
+| Track | + / - | Timeshift all notes |
+| Tempo | + / - | Nudge tempo |
+| Record | - | Subtractive recording |
+| Project | + | Save project snapshot |
+| Project | - | Restore project snapshot |
+| | | |
+| | Pitchbend |	Pitch bend |
+| [Step held] |	Pitchbend | Modify velocity |
