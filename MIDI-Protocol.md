@@ -16,7 +16,7 @@ OP-Z's ID reply is extended: `F0 7E 7F 06 02 00 20 76 01 58 33 43 4A 44 31 59 38
 
 ## 7-bit encoding
 
-The OP-Z appears to be a 7 bit system internally. When messages requiring all 8 bits are sent, they are packed into chunks of 8 bytes or less. The first byte of each chunk holds the 8th bits of the following 7 bytes, with the LSB of the first byte being the MSB of the first data byte, the 2nd bit being the MSB of the second data byte, and so on. If there are less than 8 bytes to encode, the chunk may be shorter than 8 bytes but the first byte will still contain the MSBs of all following bytes in the same format.
+To avoid clashes with the MIDI SysEx format, all values sent in SysEx messages are 7-bit. When messages requiring all 8 bits are sent, they are packed into chunks of 8 bytes or less. The first byte of each chunk holds the 8th bits of the following 7 bytes, with the LSB of the first byte being the MSB of the first data byte, the 2nd bit being the MSB of the second data byte, and so on. If there are less than 8 bytes to encode, the chunk may be shorter than 8 bytes but the first byte will still contain the MSBs of all following bytes in the same format.
 
 The following Python code will undo the 7-bit packing:
 ~~~~
