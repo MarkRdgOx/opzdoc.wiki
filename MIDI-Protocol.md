@@ -213,6 +213,23 @@ The nineth byte is 01 if this is the last packet of the file.
 
 ## Special messages 2 ($60-$62)
 
+### $61: Add Gate Sequencer Step??
+`F0 00 20 76 01 61 ....`
+Unknown functionality, but snakelib indicates a method called "addGateSequenceStep" is called.
+
+### $62: Text command
+`F0 00 20 76 01 62 ....`
+
+Is followed by a command in UTF-8 text, ending with `F7` (with no carriage return, zero, or any other characters at the end). Known commands are:
+
+* `enable-debug` and `disable-debug`: enable and disable debug mode functionality based on pressing and holding SCREEN during usage.
+* `enable-verbose-log` and `disable-verbose-log`: may modify logging.
+* `enable-controller-mode` and `disable-controller-mode`: unknown.
+* `enable-battery-log` and `disable-battery-log`: unknown.
+* `enable-uart-log` and `disable-uart-log`: unknown.
+* `debug-crash`: sends the OP-Z directly to update mode with a "crash report" dropped in the root of the filesystem.
+
+
 
 
 ### VideoLab
