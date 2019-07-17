@@ -42,11 +42,10 @@ Certain messages sent by the OP-Z are compressed using zlib. These can be identi
 ## Special messages 1 ($00-$02)
 
 ### $00: Master Heartbeat
-`F0 00 20 76 01 00 03 2D 0E 05 F7`
+`F0 00 20 76 01 00 03 2D 0E 05 F7` (prior to version 1.2.5)
+`F0 00 20 76 01 01 07 01 0B 4E 2E F7` (version 1.2.5)
 
 **This message must be sent regularly for any of the other SysEx messages to appear.**
-
-**As of firmware 1.2.5 this message does not work!**
 
 Sent roughly every ~1 second by app. Triggers a status response. SysEx status updates continue to be sent for ~1 second whenever data in that update changes, then stop until request refreshed. Parameters are unknown. 
 
