@@ -46,11 +46,14 @@ Certain messages sent by the OP-Z are compressed using zlib. These can be identi
 
 **This message must be sent regularly for any of the other SysEx messages to appear.**
 
+**As of firmware 1.2.5 this message does not work!**
+
 Sent roughly every ~1 second by app. Triggers a status response. SysEx status updates continue to be sent for ~1 second whenever data in that update changes, then stop until request refreshed. Parameters are unknown. 
 
 `2D 0E` can be different. Same bytes are sent back in the response `01` message (see below), although they are capped at `7F` (7 bit max?). `03` can also be changed to 00-02. Any change to `05` makes message invalid.
 
 On first `00` send in a session, a number of messages are sent in rapid succession, including current settings for all voices in `0E` messages (see below).
+
 
 ### $01: Universal response
 `F0 00 20 76 01 01 0C 15 55 2D 0E F7`
