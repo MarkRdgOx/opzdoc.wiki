@@ -43,6 +43,7 @@ Certain messages sent by the OP-Z are compressed using zlib. These can be identi
 
 ### $00: Master Heartbeat
 `F0 00 20 76 01 00 03 2D 0E 05 F7` (prior to version 1.2.5)
+
 `F0 00 20 76 01 00 01 4E 2E 06 F7` (version 1.2.5)
 
 **This message must be sent regularly for any of the other SysEx messages to appear.**
