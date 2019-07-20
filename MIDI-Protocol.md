@@ -231,8 +231,7 @@ Is followed by a command in UTF-8 text, ending with `F7` (with no carriage retur
 * `enable-battery-log` and `disable-battery-log`: unknown.
 * `enable-uart-log` and `disable-uart-log`: unknown.
 * `debug-crash`: sends the OP-Z directly to update mode with a "crash report" dropped in the root of the filesystem.
-
-
+* `debug-save`: unknown function.
 
 
 ### VideoLab
