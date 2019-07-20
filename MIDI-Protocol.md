@@ -233,6 +233,8 @@ Is followed by a command in UTF-8 text, ending with `F7` (with no carriage retur
 * `debug-crash`: sends the OP-Z directly to update mode with a "crash report" dropped in the root of the filesystem.
 * `debug-save`: unknown function.
 
+### $66: ??
+Handler added in 1.2.5, but functionality not clear.
 
 ### VideoLab
 `F0 00 20 76 03 xx yy F7`
