@@ -22,10 +22,12 @@
 | [Microphone Mode] | Mixer | Decrease Volume |
 | [Microphone Mode] | Tempo | Toggle FX bus |
 | [Microphone Mode] | Screen | Push to enable |
+| [Sample Mode] Shift | Screen | Toggle headset input | 
 | | | |
 | | Screen | Show battery charge |
 | | | |
 | Project | Track | Disable autosave |
+| [Sample Mode] | Track | Toggle test tone |
 | | | |
 | | Encoders | Change parameter |
 | [Step held] | Encoders | Add parameter lock to sequence |
@@ -33,6 +35,7 @@
 | Record | Encoders | Record parameter live |
 | Tempo | Encoders | Adjust tempo/swing/metronome style/metronome volume |
 | Screen | Encoders | Navigate app pages |
+| [Sample mode] + Track | Green encoder | Test tone volume | 
 | | | |
 | | Track buttons | Place / clear sequencer trigger |
 | | Track buttons (hold) | Copy / preview sequencer step |
@@ -42,11 +45,13 @@
 | Mixer | Track buttons | Mute / unmute track |
 | [Note Track] Shift | Track buttons | Select steps for components |
 | [Master Track] Shift | Track Buttons | Select transposed tracks |
+| [Sample Mode] Shift | Track Buttons | Select input gain | 
 | Project | Track buttons | Select pattern |
 | | | |				
 | | Play | Start or restart playback, release record lock |
 | Record | Play | Arm / lock recording |
 | Project | Play | Create pattern chain |
+| [Sample Mode] | Play | Toggle preview | 
 | | | |
 | | Stop | Stop playback / silence notes, release record lock |
 | [Step Held] | Stop | Clear step parameter locks |
@@ -56,18 +61,22 @@
 | Project | Stop (hold meter) | Clear pattern |
 | Project + Shift | Stop (hold meter) | Clear project |
 | Record | Stop | Clear all parameter locks on track |
+| Record | Stop (hold) | Enter sample mode | 
+| [Sample mode] | Stop | Exit sample mode | 
 | | | |
 | [Note track] | Black notes | Play notes / samples |
 | [Tape track] | Black notes | Set loop length |
 | [Master track] | Black notes | Transpose pattern |
 | [Lights track] | Black notes | Select light pattern |
 | [Step held] |	Black notes | Update sequencer note |
+| [Sample mode] Shift | White notes | Copy slice to position |
 | Shift | Black notes | Punch in effect |
 | Shift [Step selected for components] | Black notes | Set step component parameter |
 | Shift	[Module Track] | Black notes | Toggle midi settings |
 | Record | Black notes | Record played note (live / step) |
 | Record + Shift | Black notes | Record punch-in effect to performance track |
-| Track | Black notes | Select plug / effect |
+| Track | Black notes | Select plug / effect / create sample pack |
+| Track | Black notes (hold) | Remove user sample pack | 
 | Track + Shift | Black notes | Set step length |
 | Mixer | Black notes | Set mute group |
 | Tempo	| Black notes | Type BPM value |
@@ -80,6 +89,7 @@
 | [Master track] | White notes | Transpose pattern |
 | [Lights track] | White notes | Trigger lighting effects |
 | [Step held] | White notes | Update sequencer notes |
+| [Sample mode] Shift | White notes | Copy slice to position |
 | Shift | White notes | Punch in effect / select step component |
 | Record | White notes | Record played note (live / step) |
 | Record + Shift | White notes | Record punch-in effect to performance track |
@@ -91,11 +101,13 @@
 | | | |
 | Track | Record | Randomize preset |
 | Project | Record | Save bounce |
+| [Sample mode] | Record (hold) | Sample | 
 | | | |
 | [Any note track] | + / - | Select octave |
 | [Master track] | + / - | Select transpose octave |
 | [Lights track] | + / - | Toggle preview / step view |
 | [Step held] | + / - | Micro time shift |
+| [Sample mode] | + = - | Adjust sample pitch | 
 | Track | + / - | Timeshift all notes |
 | Tempo | + / - | Nudge tempo |
 | Record | - | Subtractive recording |
@@ -104,3 +116,4 @@
 | | | |
 | | Pitchbend |	Pitch bend |
 | [Step held] |	Pitchbend | Modify velocity |
+| | | |
