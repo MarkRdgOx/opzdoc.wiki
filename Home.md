@@ -6,3 +6,5 @@
 [[File System]]
 
 [[Buttons/contexts reference]]
+
+[[Debug mode]]
