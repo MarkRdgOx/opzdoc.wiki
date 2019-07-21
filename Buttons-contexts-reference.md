@@ -117,3 +117,52 @@
 | | Pitchbend |	Pitch bend |
 | [Step held] |	Pitchbend | Modify velocity |
 | | | |
+
+## Parameter Reference
+
+| Context | Encoder | Paramater |
+| ------- | ------ | ------ |
+| Mixer | Green | Drum group gain |
+| Mixer | Blue | Synth group gain |
+| Mixer | Yellow | Master compresser |
+| Mixer | Red | Master gain |
+| | | |
+| Track | Green | Note Length | 
+| Track | Blue | Note Style | 
+| Track | Yellow | Quantization |
+| Track | Red | Portamendo | 
+| | | |
+| Tempo | Green | BPM |
+| Tempo | Blue | Swing |
+| Tempo | Yellow | Metronome Sound |
+| Tempo | Red | Metronome Level | 
+| | | |
+| Lights, White LED | Green | Color |
+| Lights, White LED | Blue | Alt Color |
+| Lights, White LED | Yellow | Speed |
+| Lights, White LED | Red | Intensity |
+| | | |
+| White LED | Green | Engine Param 1 (mel) / Pitch (drum) / Chorus (master) / Speed (tape) | 
+| White LED | Blue | Engine Param 2 (mel) / Reverse (drum) / Drive (master) / Fine tune (tape) | 
+| White LED | Yellow | Filter | 
+| White LED | Red | Resonance |
+| | | |
+| Green LED | Green | Attack | 
+| Green LED | Blue | Decay | 
+| Green LED | Yellow | Sustain | 
+| Green LED | Red | Release |
+| | | |
+| Purple LED | Green | LFO Amount | 
+| Purple LED | Blue | LFO Speed | 
+| Purple LED | Yellow | LFO Target | 
+| Purple LED | Red | LFO Shape |
+| | | |
+| Yellow LED | Green | FX1 Send | 
+| Yellow LED | Blue | FX2 Send | 
+| Yellow LED | Yellow | Pan | 
+| Yellow LED | Red | Level |
+| | | |
+| Blue LED | Green | Arp Speed | 
+| Blue LED | Blue | Arp Pattern | 
+| Blue LED | Yellow | Arp Style | 
+| Blue LED | Red | Arp Range |
