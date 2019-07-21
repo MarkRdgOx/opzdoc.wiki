@@ -110,7 +110,6 @@ Never seems to be sent. Sending `F0 00 20 76 01 08 F7` provokes an `09` response
 
 Code indicates that this may be the data for a full pattern, compressed using zlib and sent in packets.
 
-### $10: Zlib compressed Midi Config
 
 
 ### $0B: Unknown message
@@ -155,7 +154,7 @@ Sent in response to an `09` message sent by the app. Code indicates this may be 
 
 Sent during configurator process. Provokes a `10` response.
 
-### $10: Unknown configurator response
+### $10: ZLib Compressed MIDI config
 `F0 00 20 76 10 02 78 1C 63 64 44 05 0C 55 0C 4C 4C 2C 2C 6C 6C 2A 1C 1C 5C 5C 3C 3C 7C 79 7C 68 5C 01 11 46 1F 27 4E 40 40 00 00 63 0C 02 09 20 F7`
 
 Sent in response to `0F` message. This appears to be a zlib compressed and 7-bit packed message. Decoded, the message sent here is `01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f 10 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f 10 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f 10 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f 10 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f 10 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f 10 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f 10 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f 10 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f 10 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f 10 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f 10 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f 10 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f 10 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f 10 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f 10 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f 10 97 00 00 00`. The repeating 16 sequences likely correspond to 16 tracks but the value of the sequential numbers is not clear.
