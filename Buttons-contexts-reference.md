@@ -69,7 +69,7 @@
 | [Master track] | Black notes | Transpose pattern |
 | [Lights track] | Black notes | Select light pattern |
 | [Step held] |	Black notes | Update sequencer note |
-| [Sample mode] Shift | White notes | Copy slice to position |
+| [Sample mode] Shift | Black notes | Copy slice to position |
 | Shift | Black notes | Punch in effect |
 | Shift [Step selected for components] | Black notes | Set step component parameter |
 | Shift	[Module Track] | Black notes | Toggle midi settings |
