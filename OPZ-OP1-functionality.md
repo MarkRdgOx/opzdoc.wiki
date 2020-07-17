@@ -73,14 +73,21 @@
 | Set tempo by number | Press Tempo then turn blue encoder to target. | Hold Tempo and type target tempo on 0-9. |
 | Enable metronome | Press Tempo then turn orange encoder. | Hold Tempo and turn red encoder. |
 
+### Full areas
+
+| Function | OP-1 | OP-Z |
+| - | - | - |
+| FM Radio | Choose radio input in sampler. | [Nope.] |
+| Punch-in Effects | [Nuh-uh.] | Press shift+notes while track playing. |
+| Step Components | [Sorry.] | Hold shift, press step buttons, then press note and number keys. |
+| Play Choplifter | Press Synth + Drum + Tape + Mixer. | [Um, no.] |
+
 ### Misc
 
 | Function | OP-1 | OP-Z |
 | - | - | - |
 | Check Battery level | Hold Help. | Hold Screen. |
 | Set Time and Date | Press Shift+Help and turn encoders. | [Why?] |
-| Play Choplifter | Press Synth + Drum + Tape + Mixer. | [Um, no.] |
-
 
 ## Play modes
 
