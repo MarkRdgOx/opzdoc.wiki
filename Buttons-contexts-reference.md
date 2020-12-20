@@ -25,6 +25,7 @@
 | [Sample Mode] Shift | Screen | Toggle headset input | 
 | | | |
 | | Screen | Show battery charge |
+| Screen | E2 | Disable USB charging | 
 | | | |
 | Project | Track | Disable autosave |
 | [Sample Mode] | Track | Toggle test tone |
