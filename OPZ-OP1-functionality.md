@@ -98,45 +98,46 @@
 | Legato | Legato |
 | Unison | |
 
-
-
 ## Synth Engines
 
-| OP-1 | OP-Z |
-| - | - |
-| FM | |
-| Cluster | Cluster |
-| Dr. Wave | |
-| Digital | Digital |
-| String | Bow | | 
-| Pulse | |
-| Phase | |
-| DSynth | |
-| Voltage | Volt |
-| Iter (hidden) | |
-| | Electric |
-| | Saw | 
-| | Shade | 
-| | Sample |
-| | Uranus |
-| | Analog |
-| | Organ |
-| | EP |
+| OP-1 | OP-1 Field | OP-Z |
+| - | - | - |
+| | | Analog |
+| Cluster | Cluster | Cluster |
+| Digital | Digital | Digital |
+| | Dimension | |
+| | DNA | |
+| Dr. Wave | Dr. Wave | |
+| DSynth | DSynth | |
+| | | Electric |
+| | | EP |
+| FM | FM | |
+| Iter (hidden) | | |
+| | | Organ |
+| Phase | Phase | |
+| Pulse | Pulse | |
+| | Sampler | Sample |
+| | | Saw | 
+| | | Shade | 
+| String | String | Bow | 
+| | | Uranus |
+| Voltage | Voltage | Volt |
 
 ## Effect Engines
 
-| OP-1 | OP-Z |
-| - | - |
-| Delay | Delay |
-| Grid | |
-| Nitro | |
-| Phone | |
-| Punch | |
-| Spring | |
-| CWO | |
-| | Crush | 
+| OP-1 | OP-1 Field | OP-Z |
+| - | - | - |
+| | | Chorus-80 |
+| | | Crush | 
+| CWO | CWO | |
+| Delay | Delay | Delay |
 | | Dist |
-| | Rymd | 
+| Grid | Grid | |
+| | Mother | |
+| Nitro | Nitro | |
+| Phone | | |
+| Punch | | |
 | | Reverb | 
-| | Chorus-80 |
+| | Rymd | 
+| Spring | Spring |
 
